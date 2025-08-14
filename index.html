@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Image Encrypt/Decrypt (AES-GCM, Password)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Image Encrypt/Decrypt</h1>
+
+    <section class="card">
+      <h2>Enkripsi Gambar</h2>
+      <label class="file-input">
+        <span>Pilih Gambar</span>
+        <input id="encFile" type="file" accept="image/*" />
+      </label>
+      <label>
+        <span>Password</span>
+        <input id="encPass" type="password" placeholder="Minimal 12 karakter" />
+      </label>
+      <button id="btnEncrypt">Enkripsi → .enc</button>
+      <div id="encStatus" class="status"></div>
+      <div class="preview">
+        <img id="preview" alt="Preview" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Dekripsi File</h2>
+      <label class="file-input">
+        <span>Pilih File .enc</span>
+        <input id="decFile" type="file" accept=".enc,application/octet-stream" />
+      </label>
+      <label>
+        <span>Password</span>
+        <input id="decPass" type="password" placeholder="Password yang sama" />
+      </label>
+      <button id="btnDecrypt">Dekripsi → Unduh</button>
+      <div id="decStatus" class="status"></div>
+      <div class="preview">
+        <img id="restored" alt="Hasil" />
+      </div>
+    </section>
+
+    <footer>
+      <small>Format header: IMG1|ver|salt|iter|iv|namelen|name|ciphertext(GCM)</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
